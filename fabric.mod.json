@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "xevoracraft",
+  "version": "1.2.1",
+  "name": "Xevora Craft",
+  "description": "Xevora Craft, mod private dengan GUI mirip Vcraft. Dibuat oleh XevoraFrostlyn.",
+  "authors": [
+    "XevoraFrostlyn"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/xevoracraft/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "xevora.craft.XevoraCraft"
+    ]
+  },
+  "mixins": [
+    "xevoracraft.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
