@@ -9,6 +9,14 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.8' }
-      - run: gradle build
+      - name: Build
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z" -d proj; done
+          f=$(find . -name settings.gradle | head -n 1)
+          [ -n "$f" ] || { echo "settings.gradle tidak ada"; exit 1; }
+          cd "$(dirname "$f")"
+          gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: xevora-hand-jar, path: build/libs/*.jar }
+        with:
+          name: xevora-hand-jar
+          path: '**/build/libs/*.jar'
